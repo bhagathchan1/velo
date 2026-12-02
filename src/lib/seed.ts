@@ -23,7 +23,7 @@ const mk = (): Expense[] => {
   return out;
 };
 const posts = (): Post[] => [
-  { id: "p1", author: "Gowtham H.", vehicle: "Honda City", title: "Saputara sunrise drive", caption: "Left at 4:45am, mist all the way up the ghat. Smooth tarmac after Waghai.", date: d(-3), km: 412, mins: 470, route: syntheticRoute(1, 60, [20.57, 73.75]), photos: [scenery("#fb923c", "#7c3aed", "Sunrise · Saputara"), scenery("#34d399", "#065f46", "Ghat section")], kudos: 47, kudosed: false, comments: [{ author: "Hiral P.", text: "Gorgeous! Which cafe did you stop at?" }, { author: "Arjun S.", text: "Adding this to my list 🔥" }], tags: ["Scenic", "Weekend"] },
+  { id: "p1", author: "Bhagath C.", vehicle: "Honda City", title: "Saputara sunrise drive", caption: "Left at 4:45am, mist all the way up the ghat. Smooth tarmac after Waghai.", date: d(-3), km: 412, mins: 470, route: syntheticRoute(1, 60, [20.57, 73.75]), photos: [scenery("#fb923c", "#7c3aed", "Sunrise · Saputara"), scenery("#34d399", "#065f46", "Ghat section")], kudos: 47, kudosed: false, comments: [{ author: "Hiral P.", text: "Gorgeous! Which cafe did you stop at?" }, { author: "Arjun S.", text: "Adding this to my list 🔥" }], tags: ["Scenic", "Weekend"] },
   { id: "p2", author: "Meera K.", vehicle: "Tata Nexon EV", title: "SG Highway EV efficiency run", caption: "Hit 7.8 km/kWh in eco mode. Charged at Tata Power on the way back.", date: d(-5), km: 36, mins: 55, route: syntheticRoute(2, 36), photos: [scenery("#38bdf8", "#1e3a8a", "Charging stop")], kudos: 22, kudosed: false, comments: [{ author: "Bhagath C.", text: "Nice efficiency!" }], tags: ["EV", "City"] },
   { id: "p3", author: "Arjun S.", vehicle: "Hyundai Creta", title: "Nal Sarovar bird-watching run", caption: "Flamingos everywhere. Last 2 km is unpaved, go slow.", date: d(-9), km: 152, mins: 180, route: syntheticRoute(3, 50, [22.78, 72.0]), photos: [scenery("#facc15", "#b45309", "Nal Sarovar"), scenery("#60a5fa", "#0c4a6e", "Lake view"), scenery("#a3e635", "#14532d", "Wetlands")], kudos: 31, kudosed: false, comments: [], tags: ["Wildlife", "Day trip"] },
   { id: "p4", author: "Hiral P.", vehicle: "Maruti Swift", title: "Morning commute, new route", caption: "Avoided the SP Ring Road jam. Saved 12 minutes.", date: d(-1), km: 19, mins: 31, route: syntheticRoute(4, 19, [23.05, 72.55]), photos: [], kudos: 9, kudosed: false, comments: [], tags: ["Commute"] },
@@ -83,7 +83,7 @@ export const seed = (): State => ({
     { id: "r3", author: "Meera K.", target: "Tata Nexon EV 2023", rating: 4, text: "Range is ~280 km real-world. Charging network is improving.", date: d(-15) },
   ],
   guides: [
-    { id: "g1", title: "Ahmedabad → Saputara weekend drive", author: "Gowtham H.", km: 410, mins: 460, vibe: "Scenic ghat", likes: 128, notes: "Charge at Surat Tata Power; best light 6–8am." },
+    { id: "g1", title: "Ahmedabad → Saputara weekend drive", author: "Bhagath C.", km: 410, mins: 460, vibe: "Scenic ghat", likes: 128, notes: "Charge at Surat Tata Power; best light 6–8am." },
     { id: "g2", title: "SG Highway cafe loop", author: "Bhagath C.", km: 28, mins: 55, vibe: "City", likes: 54, notes: "Good for EV efficiency, smooth roads." },
     { id: "g3", title: "Nal Sarovar sunrise run", author: "Hiral P.", km: 150, mins: 175, vibe: "Wildlife", likes: 87, notes: "Leave by 4:30am; unpaved last 2 km." },
   ],
