@@ -1,5 +1,6 @@
 import { NavLink, Route, Routes } from "react-router-dom";
 import { useStore } from "./lib/store";
+import Icon from "./components/Icon";
 import Home from "./pages/Home";
 import Health from "./pages/Health";
 import Documents from "./pages/Documents";
@@ -17,13 +18,13 @@ import Parts from "./pages/Parts";
 import Timeline from "./pages/Timeline";
 import SOS from "./pages/SOS";
 
-const tabs = [["/", "🏠", "Home"], ["/health", "🩺", "Health"], ["/documents", "📄", "Docs"], ["/social", "🛣️", "Drives"], ["/more", "⋯", "More"]];
+const tabs = [["/", "home", "Home"], ["/health", "health", "Health"], ["/documents", "docs", "Docs"], ["/social", "drives", "Drives"], ["/more", "more", "More"]];
 export default function App() {
   const { s, set } = useStore();
   return (
     <>
       <header className="top">
-        <span className="logo">VELO</span>
+        <span className="brand"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 6l8 14 8-14" /></svg></i>VELO</span>
         <select aria-label="Active vehicle" value={s.activeId} onChange={(e) => set((x) => ({ ...x, activeId: e.target.value }))}>
           {s.vehicles.map((v) => <option key={v.id} value={v.id}>{v.make} {v.model} · {v.plate.slice(0, 5)}</option>)}
         </select>
@@ -40,7 +41,7 @@ export default function App() {
         </Routes>
       </main>
       <nav className="bottom">
-        {tabs.map(([to, ic, l]) => <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => (isActive ? "active" : "")}><span>{ic}</span>{l}</NavLink>)}
+        {tabs.map(([to, ic, l]) => <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => (isActive ? "active" : "")}><Icon name={ic} />{l}</NavLink>)}
       </nav>
     </>
   );

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { uid, useStore } from "../lib/store";
 import { downscale, haversine, parseGpx, routeKm, syntheticRoute } from "../lib/geo";
 import type { LatLng, Post } from "../lib/types";
+import Icon from "../components/Icon";
 import { Card, RouteMap } from "../components/ui";
 
 const ago = (iso: string) => { const d = Math.round((Date.now() - new Date(iso).getTime()) / 86400000); return d <= 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`; };
@@ -20,7 +21,7 @@ function PostCard({ p }: { p: Post }) {
       <RouteMap route={p.route} />
       {p.photos.length > 0 && <div className="photos">{p.photos.map((src, i) => <img key={i} src={src} alt={`${p.title} photo ${i + 1}`} />)}</div>}
       <div className="row" style={{ justifyContent: "flex-start", flexWrap: "wrap" }}>{p.tags.map((t) => <span className="pill" key={t}>#{t}</span>)}</div>
-      <div className="row"><button className={p.kudosed ? "sm" : "ghost sm"} onClick={() => upd((q) => ({ ...q, kudosed: !q.kudosed, kudos: q.kudos + (q.kudosed ? -1 : 1) }))}>👍 Kudos {p.kudos}</button>
+      <div className="row"><button className={p.kudosed ? "sm" : "ghost sm"} onClick={() => upd((q) => ({ ...q, kudosed: !q.kudosed, kudos: q.kudos + (q.kudosed ? -1 : 1) }))}><span style={{ display: "inline-flex", gap: 6, alignItems: "center" }}><Icon name="thumb" size={16} /> Kudos {p.kudos}</span></button>
         <a className="link mut" href={`https://www.openstreetmap.org/?mlat=${p.route[0]?.[0]}&mlon=${p.route[0]?.[1]}&zoom=11`} target="_blank" rel="noreferrer">View start on map →</a></div>
       {p.comments.map((c, i) => <div key={i} className="item"><b>{c.author}</b><span>{c.text}</span></div>)}
       <form onSubmit={(e) => { e.preventDefault(); if (!txt.trim()) return; upd((q) => ({ ...q, comments: [...q.comments, { author: "You", text: txt.trim() }] })); setTxt(""); }}>

@@ -6,7 +6,7 @@ export function Spark({ data }: { data: number[] }) {
   if (data.length < 2) return null;
   const mn = Math.min(...data), mx = Math.max(...data), r = mx - mn || 1;
   const pts = data.map((d, i) => `${(i / (data.length - 1)) * 300},${55 - ((d - mn) / r) * 50}`).join(" ");
-  return <svg className="spark" viewBox="0 0 300 60" preserveAspectRatio="none"><polyline points={pts} fill="none" stroke="var(--acc)" strokeWidth="2.5" /></svg>;
+  return <svg className="spark" viewBox="0 0 300 60" preserveAspectRatio="none"><polyline points={pts} fill="none" stroke="var(--acc)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
 import type { LatLng } from "../lib/types";
@@ -22,10 +22,10 @@ export function RouteMap({ route, height = 150 }: { route: LatLng[]; height?: nu
   const s = route[0], e = route[route.length - 1];
   return (
     <svg className="mapbox" viewBox="0 0 320 150" style={{ height }} role="img" aria-label="Route map">
-      <defs><pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#243050" strokeWidth=".6" /></pattern></defs>
+      <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ff8a3d" /><stop offset="1" stopColor="#fc4c02" /></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="3" /></filter><pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#1b2a47" strokeWidth=".6" /></pattern></defs>
       <rect width="320" height="150" fill="url(#gr)" />
-      <polyline points={pts} fill="none" stroke="var(--acc)" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
-      <circle cx={X(s[1])} cy={Y(s[0])} r="5" fill="#34d399" /><circle cx={X(e[1])} cy={Y(e[0])} r="5" fill="#f87171" />
+      <polyline points={pts} fill="none" stroke="#fc4c02" strokeOpacity=".55" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round" filter="url(#gl)" /><polyline points={pts} fill="none" stroke="url(#rg)" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={X(s[1])} cy={Y(s[0])} r="7" fill="#34d399" fillOpacity=".3" /><circle cx={X(s[1])} cy={Y(s[0])} r="4" fill="#34d399" stroke="#fff" strokeWidth="1.5" /><circle cx={X(e[1])} cy={Y(e[0])} r="7" fill="#fff" fillOpacity=".25" /><circle cx={X(e[1])} cy={Y(e[0])} r="4" fill="#f87171" stroke="#fff" strokeWidth="1.5" />
     </svg>
   );
 }

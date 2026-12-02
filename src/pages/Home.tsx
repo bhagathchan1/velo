@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useStore } from "../lib/store";
 import { daysUntil, drivingScore, efficiency, evEfficiency, suggestions } from "../lib/analytics";
+import Icon from "../components/Icon";
 import { Card, Pill, RouteMap } from "../components/ui";
 import { TIPS } from "../lib/data";
 import { inr } from "../lib/analytics";
@@ -14,12 +15,15 @@ export default function Home() {
   const next = docs.filter((d) => d.expires).sort((a, b) => daysUntil(a.expires!) - daysUntil(b.expires!))[0];
   return (
     <>
-      <div><h2>{v.year} · {v.plate}</h2><h1>{v.make} {v.model}</h1></div>
-      <div className="grid2">
-        <Card><span className="mut">Odometer</span><span className="big">{v.odometer.toLocaleString()}<span className="unit"> km</span></span></Card>
-        <Card><span className="mut">Driving score</span><span className="big">{drivingScore(trips)}<span className="unit"> /100</span></span></Card>
-        <Card><span className="mut">Efficiency</span><span className="big">{eff ? eff.toFixed(1) : "—"}<span className="unit"> {v.fuel === "ev" ? "km/kWh" : "km/l"}</span></span></Card>
-        <Card><span className="mut">Next renewal</span><span className="big">{next ? daysUntil(next.expires!) : "—"}<span className="unit"> days</span></span><span className="mut">{next?.title}</span></Card>
+      <div className="hero" style={{ ["--vc" as string]: v.color }}>
+        <div className="row"><span className="plate">{v.plate}</span><Pill tone="ok">{v.fuel}</Pill></div>
+        <div><span className="mut">{v.year}</span><h1>{v.make} {v.model}</h1></div>
+        <div><span className="big">{v.odometer.toLocaleString()}</span> <span className="unit">km on the clock</span></div>
+        <div className="hstats">
+          <div><b>{drivingScore(trips)}</b><span className="mut">Score</span></div>
+          <div><b>{eff ? eff.toFixed(1) : "—"}</b><span className="mut">{v.fuel === "ev" ? "km/kWh" : "km/l"}</span></div>
+          <div><b>{next ? daysUntil(next.expires!) : "—"}d</b><span className="mut">Renewal</span></div>
+        </div>
       </div>
       <h2>Needs your attention</h2>
       <div className="list">
@@ -33,8 +37,8 @@ export default function Home() {
       {s.posts[0] && <><h2>From the community</h2><Link to="/social" className="card link"><b>{s.posts[0].title}</b><span className="mut">{s.posts[0].author} · {s.posts[0].km.toFixed(0)} km · 👍 {s.posts[0].kudos}</span><RouteMap route={s.posts[0].route} height={110} /></Link></>}
       <h2>Everything in Velo</h2>
       <div className="grid2">
-        {[["/health", "🩺 Health"], ["/documents", "📄 Documents"], ["/stats", "📊 Stats"], ["/intelligence", "🧠 Intelligence"], ["/social", "🤝 Social"], ["/lifecycle", "♻️ Lifecycle"], ["/expenses", "💸 Expenses"], ["/discover", "🔍 Discover"], ["/workshops", "🔧 Workshops"], ["/parts", "🧩 Parts"], ["/timeline", "🕘 Timeline"], ["/sos", "🚨 SOS"]].map(([to, l]) =>
-          <Link key={to} to={to} className="card link">{l}</Link>)}
+        {[["/health", "health", "Health", "Live OBD-II"], ["/documents", "docs", "Documents", "Expiry tracking"], ["/stats", "stats", "Stats", "Mileage & score"], ["/intelligence", "intelligence", "Intelligence", "Chargers & tips"], ["/social", "drives", "Drives", "Share routes"], ["/lifecycle", "lifecycle", "Lifecycle", "Resale & TCO"], ["/expenses", "expenses", "Expenses", "Tolls & fuel"], ["/discover", "discover", "Discover", "Compare cars"], ["/workshops", "workshops", "Workshops", "Book service"], ["/parts", "parts", "Parts", "Verify SKU"], ["/timeline", "timeline", "Timeline", "Full history"], ["/sos", "sos", "SOS", "Roadside help"]].map(([to, ic, t, d]) =>
+          <Link key={to} to={to} className="card tile"><span className="ic"><Icon name={ic} /></span><b>{t}</b><span>{d}</span></Link>)}
       </div>
     </>
   );
