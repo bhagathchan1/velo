@@ -2,9 +2,12 @@ import { useState } from "react";
 import { uid, useStore } from "../lib/store";
 import type { FuelType } from "../lib/types";
 import { Card } from "../components/ui";
+import Icon from "../components/Icon";
+import { applyMode, getMode, type Mode } from "../lib/theme";
 
 export default function Garage() {
   const { s, set, reset } = useStore();
+  const [theme, setTheme] = useState<Mode>(getMode);
   const [f, setF] = useState({ make: "", model: "", year: "2022", plate: "", fuel: "petrol" as FuelType, odometer: "0", price: "0" });
   const add = (e: React.FormEvent) => { e.preventDefault(); if (!f.make || !f.model) return; const id = uid();
     set((x) => ({ ...x, activeId: id, vehicles: [...x.vehicles, { id, make: f.make, model: f.model, year: +f.year, plate: f.plate.toUpperCase(), fuel: f.fuel, odometer: +f.odometer, purchaseDate: "", purchasePrice: +f.price, color: "#f472b6" }] }));
@@ -24,6 +27,8 @@ export default function Garage() {
         <select value={f.fuel} onChange={(e) => setF({ ...f, fuel: e.target.value as FuelType })}>{["petrol", "diesel", "cng", "ev", "hybrid"].map((x) => <option key={x}>{x}</option>)}</select>
         <div className="grid2"><input placeholder="Odometer km" inputMode="numeric" value={f.odometer} onChange={(e) => setF({ ...f, odometer: e.target.value })} /><input placeholder="Purchase price ₹" inputMode="numeric" value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })} /></div>
         <button>Add to garage</button></form></Card>
+      <h2>Appearance</h2>
+      <div className="seg3">{(["system", "light", "dark"] as Mode[]).map((m) => <button key={m} className={theme === m ? "on" : ""} onClick={() => { setTheme(m); applyMode(m); }}><Icon name={m === "light" ? "sun" : m === "dark" ? "moon" : "auto"} size={16} />{m[0].toUpperCase() + m.slice(1)}</button>)}</div>
       <h2>Consent (you control your data)</h2>
       {([["obd", "Read vehicle data via OBD-II"], ["location", "Use location for chargers & trips"], ["share", "Share anonymised stats for benchmarks"]] as const).map(([k, l]) =>
         <label key={k} className="item"><span><input type="checkbox" style={{ width: "auto" }} checked={c[k]} onChange={() => tog(k)} /> {l}</span></label>)}

@@ -1,6 +1,9 @@
 import { NavLink, Route, Routes } from "react-router-dom";
 import { useStore } from "./lib/store";
+import { useState } from "react";
 import Icon from "./components/Icon";
+import Splash from "./components/Splash";
+import { applyMode, getMode, type Mode } from "./lib/theme";
 import Home from "./pages/Home";
 import Health from "./pages/Health";
 import Documents from "./pages/Documents";
@@ -21,13 +24,17 @@ import SOS from "./pages/SOS";
 const tabs = [["/", "home", "Home"], ["/health", "health", "Health"], ["/documents", "docs", "Docs"], ["/social", "drives", "Drives"], ["/more", "more", "More"]];
 export default function App() {
   const { s, set } = useStore();
+  const [mode, setMode] = useState<Mode>(getMode);
+  const cycle = () => { const n: Mode = mode === "system" ? "light" : mode === "light" ? "dark" : "system"; setMode(n); applyMode(n); };
   return (
     <>
+      <Splash />
       <header className="top">
         <span className="brand"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 6l8 14 8-14" /></svg></i>VELO</span>
         <select aria-label="Active vehicle" value={s.activeId} onChange={(e) => set((x) => ({ ...x, activeId: e.target.value }))}>
           {s.vehicles.map((v) => <option key={v.id} value={v.id}>{v.make} {v.model} · {v.plate.slice(0, 5)}</option>)}
         </select>
+        <button className="iconbtn" onClick={cycle} aria-label={`Theme: ${mode}. Tap to change`} title={`Theme: ${mode}`}><Icon name={mode === "light" ? "sun" : mode === "dark" ? "moon" : "auto"} size={18} /></button>
       </header>
       <main>
         <Routes>
