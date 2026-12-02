@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
 const items = [
+  ["/carpool", "carpool", "Carpool", "Share intercity rides with verified people"],
   ["/social", "drives", "Community drives", "Record routes, post photos, kudos & comments"],
   ["/stats", "stats", "Stats", "Mileage, cost per km, driving score, trips"],
   ["/expenses", "expenses", "Expenses & tolls", "Spend by category, FASTag & parking"],

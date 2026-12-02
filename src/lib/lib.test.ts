@@ -3,6 +3,7 @@ import { decodePid } from "./obd";
 import { parseMode03 } from "./dtc";
 import { drivingScore, efficiency, suggestions } from "./analytics";
 import { seed } from "./seed";
+import { fairLabel, fareBreakdown, roadKm, trustScore, durationMins } from "./carpool";
 
 describe("obd", () => {
   it("decodes rpm, speed, coolant", () => {
@@ -25,4 +26,17 @@ describe("analytics", () => {
     const s = seed(); const out = suggestions(s.vehicles[0], s.docs.filter((d) => d.vehicleId === "v1"), s.service);
     expect(out.some((x) => /insurance/i.test(x.title))).toBe(true);
   });
+});
+
+describe("carpool", () => {
+  it("estimates intercity distance sensibly", () => { const k = roadKm("Ahmedabad", "Mumbai"); expect(k).toBeGreaterThan(450); expect(k).toBeLessThan(600); });
+  it("shares costs across driver and passengers", () => {
+    const f = fareBreakdown(500, "petrol", 3); expect(f.total).toBe(3600); expect(f.perSeat).toBe(900);
+    expect(fairLabel(1500, 900).ok).toBe(false); expect(fairLabel(800, 900).ok).toBe(true);
+  });
+  it("scores verified, well-reviewed drivers higher than new ones", () => {
+    const all = { phone: true, email: true, id: true, vehicle: true, insurance: true }, none = { phone: true, email: false, id: false, vehicle: false, insurance: false };
+    expect(trustScore(all, 4.9, 100, 100)).toBeGreaterThan(85); expect(trustScore(none, 0, 0, 0)).toBeLessThan(30);
+  });
+  it("adds break time for long trips", () => expect(durationMins(500)).toBeGreaterThan((500 / 58) * 60));
 });

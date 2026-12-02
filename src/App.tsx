@@ -20,6 +20,9 @@ import Workshops from "./pages/Workshops";
 import Parts from "./pages/Parts";
 import Timeline from "./pages/Timeline";
 import SOS from "./pages/SOS";
+import Carpool from "./pages/Carpool";
+import Ride from "./pages/Ride";
+import Person from "./pages/Person";
 
 const tabs = [["/", "home", "Home"], ["/health", "health", "Health"], ["/documents", "docs", "Docs"], ["/social", "drives", "Drives"], ["/more", "more", "More"]];
 export default function App() {
@@ -44,7 +47,7 @@ export default function App() {
           <Route path="/social" element={<Social />} /><Route path="/lifecycle" element={<Lifecycle />} />
           <Route path="/landscape" element={<Landscape />} /><Route path="/garage" element={<Garage />} /><Route path="/expenses" element={<Expenses />} />
           <Route path="/discover" element={<Discover />} /><Route path="/workshops" element={<Workshops />} /><Route path="/parts" element={<Parts />} />
-          <Route path="/timeline" element={<Timeline />} /><Route path="/sos" element={<SOS />} />
+          <Route path="/timeline" element={<Timeline />} /><Route path="/sos" element={<SOS />} /><Route path="/carpool" element={<Carpool />} /><Route path="/ride/:id" element={<Ride />} /><Route path="/person/:id" element={<Person />} />
         </Routes>
       </main>
       <nav className="bottom">

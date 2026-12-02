@@ -1,9 +1,10 @@
 import { scenery, syntheticRoute } from "./geo";
+import { seedCarpool, type Person, type Ride, type RideRequest, type PReview } from "./carpool";
 import type { Post, Expense, Booking, ExpCat, Vehicle, VehicleDoc, FuelUp, ChargeSession, ServiceRecord, Review, RouteGuide, Trip } from "./types";
 const d = (daysFromNow: number) => new Date(Date.now() + daysFromNow * 86400000).toISOString().slice(0, 10);
 export interface State {
   vehicles: Vehicle[]; activeId: string; docs: VehicleDoc[]; fuelUps: FuelUp[]; charges: ChargeSession[];
-  service: ServiceRecord[]; trips: Trip[]; reviews: Review[]; guides: RouteGuide[]; likedGuides: string[]; posts: Post[]; expenses: Expense[]; bookings: Booking[];
+  service: ServiceRecord[]; trips: Trip[]; reviews: Review[]; guides: RouteGuide[]; likedGuides: string[]; people: Person[]; rides: Ride[]; requests: RideRequest[]; pReviews: PReview[]; posts: Post[]; expenses: Expense[]; bookings: Booking[];
   consent: { location: boolean; obd: boolean; share: boolean };
 }
 const mk = (): Expense[] => {
@@ -29,6 +30,7 @@ const posts = (): Post[] => [
   { id: "p4", author: "Hiral P.", vehicle: "Maruti Swift", title: "Morning commute, new route", caption: "Avoided the SP Ring Road jam. Saved 12 minutes.", date: d(-1), km: 19, mins: 31, route: syntheticRoute(4, 19, [23.05, 72.55]), photos: [], kudos: 9, kudosed: false, comments: [], tags: ["Commute"] },
 ];
 export const seed = (): State => ({
+  ...seedCarpool(),
   posts: posts(),
   expenses: mk(), bookings: [],
   vehicles: [

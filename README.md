@@ -14,6 +14,14 @@ A mobile-first PWA prototype based on the CIIE "Imagining the Future" proposal a
 
 The **Landscape** page renders the six lifecycle stages and India/global market pools from the grid, mapped to the Velo feature serving each stage, plus the 3-stage course roadmap.
 
+## Carpooling (BlaBlaCar-style)
+Offer seats on an intercity trip ("I'm going to Mumbai on Friday") or find a ride. Built around trust:
+- Driver profiles with a 0-100 trust score, verification badges (ID, phone, email, vehicle RC, insurance), response rate and member-since.
+- RC and insurance are verified automatically from the driver's Velo documents; expired insurance blocks posting a ride.
+- Fare transparency: carpooling is cost-sharing, so the max per seat is (fuel/charging + tolls) / (driver + passengers). Rides above it are flagged and can't be posted.
+- Honest timings: estimated duration and arrival, including break time, shown up front.
+- Two-way reviews after a completed ride with tags (Punctual, Fair fare, Matched the listing...). Join requests with accept/decline, safety checklist and trip sharing.
+
 ## More features
 Expenses & tolls with charts, car discovery with compare + EMI, workshop directory with booking, parts authenticity checker, full vehicle timeline, roadside SOS, 30+ plain-language fault codes.
 
