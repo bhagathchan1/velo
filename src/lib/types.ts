@@ -22,3 +22,12 @@ export interface Live {
   speed: number; rpm: number; coolant: number; load: number; throttle: number; fuelLevel: number;
   voltage: number; intake: number; dtcs: string[]; source: "simulator" | "bluetooth"; ts: number;
 }
+export type ExpCat = "fuel" | "charging" | "service" | "insurance" | "toll" | "parking" | "accessory" | "fine" | "other";
+export interface Expense { id: string; vehicleId: string; date: string; category: ExpCat; amount: number; note: string; }
+export interface Booking { id: string; vehicleId: string; workshopId: string; date: string; service: string; est: number; }
+export type LatLng = [number, number];
+export interface Post {
+  id: string; author: string; vehicle: string; title: string; caption: string; date: string;
+  km: number; mins: number; route: LatLng[]; photos: string[]; kudos: number; kudosed: boolean;
+  comments: { author: string; text: string }[]; tags: string[];
+}

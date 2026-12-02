@@ -9,10 +9,13 @@ A mobile-first PWA prototype based on the CIIE "Imagining the Future" proposal a
 | 02 Documents | Document center with expiry tracking, service log with part-SKU authenticity flag, multi-vehicle garage, consent controls, data export. |
 | 03 Stats | Mileage (full-tank method), EV km/kWh, cost/km, fuel/charge logging, trips, driving score benchmarked to nearby drivers. |
 | 04 Intelligence | Manual-aware suggestions from your odometer and records, "ask your manual", nearby EV charger status (sample data). |
-| 05 Social | Route guides, ratings and reviews. |
+| 05 Social | **Strava-style community**: record a drive with GPS (or import GPX), see the route drawn as a map, attach photos, post to a feed with kudos, comments and hashtags. Plus route guides and reviews. |
 | 06 Future / Lifecycle | Resale estimate with verified-history premium, transfer checklist, TCO calculator, scrappage note. |
 
 The **Landscape** page renders the six lifecycle stages and India/global market pools from the grid, mapped to the Velo feature serving each stage, plus the 3-stage course roadmap.
+
+## More features
+Expenses & tolls with charts, car discovery with compare + EMI, workshop directory with booking, parts authenticity checker, full vehicle timeline, roadside SOS, 30+ plain-language fault codes.
 
 ## Run
 ```bash

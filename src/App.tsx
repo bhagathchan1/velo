@@ -10,8 +10,14 @@ import Social from "./pages/Social";
 import Lifecycle from "./pages/Lifecycle";
 import Landscape from "./pages/Landscape";
 import Garage from "./pages/Garage";
+import Expenses from "./pages/Expenses";
+import Discover from "./pages/Discover";
+import Workshops from "./pages/Workshops";
+import Parts from "./pages/Parts";
+import Timeline from "./pages/Timeline";
+import SOS from "./pages/SOS";
 
-const tabs = [["/", "🏠", "Home"], ["/health", "🩺", "Health"], ["/documents", "📄", "Docs"], ["/stats", "📊", "Stats"], ["/more", "⋯", "More"]];
+const tabs = [["/", "🏠", "Home"], ["/health", "🩺", "Health"], ["/documents", "📄", "Docs"], ["/social", "🛣️", "Drives"], ["/more", "⋯", "More"]];
 export default function App() {
   const { s, set } = useStore();
   return (
@@ -28,7 +34,9 @@ export default function App() {
           <Route path="/documents" element={<Documents />} /><Route path="/stats" element={<Stats />} />
           <Route path="/more" element={<More />} /><Route path="/intelligence" element={<Intelligence />} />
           <Route path="/social" element={<Social />} /><Route path="/lifecycle" element={<Lifecycle />} />
-          <Route path="/landscape" element={<Landscape />} /><Route path="/garage" element={<Garage />} />
+          <Route path="/landscape" element={<Landscape />} /><Route path="/garage" element={<Garage />} /><Route path="/expenses" element={<Expenses />} />
+          <Route path="/discover" element={<Discover />} /><Route path="/workshops" element={<Workshops />} /><Route path="/parts" element={<Parts />} />
+          <Route path="/timeline" element={<Timeline />} /><Route path="/sos" element={<SOS />} />
         </Routes>
       </main>
       <nav className="bottom">

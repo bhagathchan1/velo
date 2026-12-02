@@ -14,7 +14,8 @@ describe("obd", () => {
 });
 describe("analytics", () => {
   it("computes efficiency with full-tank method", () => {
-    const s = seed(); expect(efficiency(s.fuelUps)).toBeCloseTo(1320 / 80.4, 1);
+    const s = seed(); const e = efficiency(s.fuelUps.filter((f) => f.vehicleId === "v1"))!; expect(e).toBeGreaterThan(14); expect(e).toBeLessThan(20);
+    expect(efficiency([{ id: "a", vehicleId: "x", date: "", odometer: 1000, litres: 0, cost: 0, full: true }, { id: "b", vehicleId: "x", date: "", odometer: 1400, litres: 20, cost: 0, full: true }])).toBe(20);
   });
   it("scores perfect driving 100 and penalises harsh events", () => {
     expect(drivingScore([])).toBe(100);

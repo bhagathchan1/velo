@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { useStore } from "../lib/store";
 import { daysUntil, drivingScore, efficiency, evEfficiency, suggestions } from "../lib/analytics";
-import { Card, Pill } from "../components/ui";
+import { Card, Pill, RouteMap } from "../components/ui";
+import { TIPS } from "../lib/data";
+import { inr } from "../lib/analytics";
 
 export default function Home() {
   const { s, vehicle: v } = useStore();
@@ -25,9 +27,13 @@ export default function Home() {
           <div className="item" key={x.id}><div className="row"><b>{x.title}</b><Pill tone={x.urgency}>{x.urgency}</Pill></div><span className="mut">{x.detail}</span></div>
         ))}
       </div>
-      <h2>Six layers</h2>
+      <Card><span className="mut">💡 Tip of the day</span><span>{TIPS[new Date().getDate() % TIPS.length]}</span></Card>
+      <Card><div className="row"><b>This month</b><Link className="link" to="/expenses">Details →</Link></div>
+        <span className="big">{inr(s.expenses.filter((e) => e.vehicleId === v.id && e.date.startsWith(new Date().toISOString().slice(0, 7))).reduce((a, e) => a + e.amount, 0))}</span><span className="mut">spent on this vehicle</span></Card>
+      {s.posts[0] && <><h2>From the community</h2><Link to="/social" className="card link"><b>{s.posts[0].title}</b><span className="mut">{s.posts[0].author} · {s.posts[0].km.toFixed(0)} km · 👍 {s.posts[0].kudos}</span><RouteMap route={s.posts[0].route} height={110} /></Link></>}
+      <h2>Everything in Velo</h2>
       <div className="grid2">
-        {[["/health", "🩺 Health"], ["/documents", "📄 Documents"], ["/stats", "📊 Stats"], ["/intelligence", "🧠 Intelligence"], ["/social", "🤝 Social"], ["/lifecycle", "♻️ Lifecycle"]].map(([to, l]) =>
+        {[["/health", "🩺 Health"], ["/documents", "📄 Documents"], ["/stats", "📊 Stats"], ["/intelligence", "🧠 Intelligence"], ["/social", "🤝 Social"], ["/lifecycle", "♻️ Lifecycle"], ["/expenses", "💸 Expenses"], ["/discover", "🔍 Discover"], ["/workshops", "🔧 Workshops"], ["/parts", "🧩 Parts"], ["/timeline", "🕘 Timeline"], ["/sos", "🚨 SOS"]].map(([to, l]) =>
           <Link key={to} to={to} className="card link">{l}</Link>)}
       </div>
     </>
